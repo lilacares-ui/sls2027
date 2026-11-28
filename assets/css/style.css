@@ -884,3 +884,47 @@ section[id] { scroll-margin-top: 80px; }
 .sponsor-page #included { padding: 28px 0 40px; }
 .sponsor-page #included .section-head { margin-bottom: 16px; }
 .sponsor-page #included .eyebrow { margin-bottom: 4px; }
+
+/* ---------- Students page hotel-block notice (corner card) ---------- */
+.hotel-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  width: min(390px, calc(100vw - 32px));
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 18px 50px rgba(0,20,40,0.28);
+  animation: toast-in 0.3s ease-out;
+}
+.hotel-toast[hidden] { display: none; }
+.toast-close { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border: none; border-radius: 50%; background: transparent; color: var(--blue); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.toast-close:hover { background: var(--fog); }
+.toast-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 30px 10px 0; }
+.toast-badge { padding: 3px 10px; border-radius: 999px; background: var(--coral); font-family: var(--mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue-dark); }
+.toast-date { font-family: var(--mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--coral-dark); }
+.toast-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.toast-count { flex-shrink: 0; font-size: 3.4rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--coral-dark); }
+.toast-lead { font-size: 1.02rem; font-weight: 600; line-height: 1.3; color: var(--blue); }
+.hotel-toast p.toast-text { margin: 0 0 14px; font-size: 0.9rem; color: #33404d; }
+.hotel-toast .btn { padding: 12px 20px; justify-content: center; }
+.toast-call { display: grid; gap: 1px; margin-top: 10px; padding: 8px 12px; border-left: 3px solid var(--coral); border-radius: 0 8px 8px 0; background: rgba(255,111,97,0.12); font-size: 0.76rem; line-height: 1.4; color: #33404d; }
+.toast-call-lead { font-size: 0.82rem; font-weight: 700; color: var(--blue-dark); }
+.toast-call-number { width: max-content; font-size: 0.9rem; font-weight: 700; color: var(--blue); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 3px; }
+.toast-call-number:hover { color: var(--coral-dark); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hotel-toast { animation: none; } }
+@media (max-width: 520px) {
+  .hotel-toast { right: 12px; bottom: 12px; width: calc(100vw - 24px); padding: 14px 16px 14px; }
+  .toast-top { margin-bottom: 8px; }
+  .toast-head { gap: 10px; margin-bottom: 6px; }
+  .toast-count { font-size: 2.3rem; }
+  .toast-lead { font-size: 0.95rem; }
+  .hotel-toast p.toast-text { margin-bottom: 10px; font-size: 0.82rem; }
+  .hotel-toast .btn { padding: 10px 16px; font-size: 0.9rem; }
+  .toast-call { margin-top: 8px; padding: 7px 10px; font-size: 0.72rem; }
+  .toast-call-lead { font-size: 0.78rem; }
+  .toast-call-number { font-size: 0.85rem; }
+}

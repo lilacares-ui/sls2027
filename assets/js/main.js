@@ -116,6 +116,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Students page hotel-block notice: a corner card (the page stays usable) that
+  // counts down to the booking deadline, the end of January 10, 2027 Pacific time.
+  // Shows once per browser session; students.html#hotels always shows it; nothing
+  // shows after the deadline.
+  const hotelNotice = document.getElementById('hotel-popup');
+  if (hotelNotice) {
+    const deadline = new Date('2027-01-11T00:00:00-08:00');
+    const days = Math.ceil((deadline - Date.now()) / 86400000);
+    if (days > 0) {
+      hotelNotice.querySelector('[data-hotel-days]').textContent = days;
+      hotelNotice.querySelector('[data-hotel-unit]').textContent = days === 1 ? 'day' : 'days';
+
+      const HOTEL_KEY = 'sls-hotel-popup-seen';
+      const forced = location.hash === '#hotels';
+      let seen = false;
+      try { seen = sessionStorage.getItem(HOTEL_KEY) === '1'; } catch (e) {}
+
+      const closeNotice = () => { hotelNotice.hidden = true; };
+      if (forced || !seen) {
+        setTimeout(() => {
+          hotelNotice.hidden = false;
+          try { sessionStorage.setItem(HOTEL_KEY, '1'); } catch (e) {}
+        }, forced ? 0 : 1000);
+      }
+      hotelNotice.querySelector('.toast-close').addEventListener('click', closeNotice);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !hotelNotice.hidden) closeNotice(); });
+    }
+  }
+
   // Sponsor photo carousels: snap-scrolling track with arrows and dots.
   document.querySelectorAll('.sponsor-carousel').forEach((carousel) => {
     const track = carousel.querySelector('.sc-track');
