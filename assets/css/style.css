@@ -684,6 +684,11 @@ section[id] { scroll-margin-top: 80px; }
 .hero-cta h2 { margin: 0 0 22px; color: var(--blue-dark); font-size: clamp(1.5rem, 2.6vw, 2rem); }
 .hero-cta .btn { white-space: normal; text-align: center; justify-content: center; padding: 16px 24px; }
 .page-hero .hero-cta p.hero-cta-copy { max-width: none; margin: 14px 0 0; font-family: var(--mono); font-size: 0.74rem; color: var(--blue-dark); }
+.card.benefit-card { max-width: 860px; margin: 0 auto; padding: 40px 44px; }
+.benefit-card .check-list { display: block; columns: 2; column-gap: 56px; }
+.benefit-card .check-list li { break-inside: avoid; margin-bottom: 16px; padding-left: 26px; text-indent: -26px; }
+@media (max-width: 760px) { .card.benefit-card { padding: 30px 24px; } .benefit-card .check-list { columns: 1; } }
+.item-tag { margin-left: 10px; padding: 2px 11px; text-indent: 0; vertical-align: 2px; border: 1px solid var(--coral); border-radius: 999px; font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--coral-dark); white-space: nowrap; }
 .hero-cta-copy button { padding: 0; border: none; background: none; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; cursor: pointer; }
 /* Tier sizing: Blue (smallest) < Bronze < Silver < Gold (largest). Each tier sets
    how wide its cards run and how big its logos get. */
@@ -851,3 +856,31 @@ section[id] { scroll-margin-top: 80px; }
 /* utility */
 .mt-0 { margin-top: 0; }
 .center { text-align: center; }
+
+/* ---------- Sponsor page: condensed spacing ---------- */
+.sponsor-page .section { padding: 52px 0; }
+.sponsor-page .section-head, .sponsor-page .section-head.center { margin-bottom: 30px; }
+.sponsor-page .eyebrow { margin-bottom: 18px; }
+.sponsor-page .page-hero { padding: 44px 0 38px; }
+.sponsor-page .hero-cta { padding: 28px; }
+.sponsor-page .hero-cta h2 { margin-bottom: 16px; }
+.sponsor-page .card.benefit-card { padding: 30px 40px 18px; }
+.sponsor-page .benefit-card .check-list li { margin-bottom: 12px; }
+.sponsor-page .tier-label { margin-bottom: 18px; }
+.sponsor-page .sponsor-tier + .sponsor-tier { margin-top: 44px; }
+.sponsor-page .sponsor-grid { gap: 18px; }
+.sponsor-page .sponsor-grid-logos { gap: 16px; }
+.sponsor-page .sponsor-logo { padding: 24px; }
+.sponsor-page .sponsor-card:not(:has(.sponsor-body)) .sponsor-logo { padding: 22px 20px; }
+.sponsor-page .sponsor-carousel { max-width: 440px; }
+.sponsor-page .cta-banner { padding: 36px 40px; }
+@media (min-width: 701px) {
+  .sponsor-page .sponsor-body { padding: 22px 30px 26px; }
+  .sponsor-page .sponsor-logo + .sponsor-body { padding-top: 20px; }
+  .sponsor-page .sponsor-body:has(+ .sponsor-media) { padding-bottom: 16px; }
+  .sponsor-page .sponsor-media { padding: 0 30px 24px; }
+}
+.sponsor-page .section-head h2 { margin-bottom: 0; }
+.sponsor-page #included { padding: 28px 0 40px; }
+.sponsor-page #included .section-head { margin-bottom: 16px; }
+.sponsor-page #included .eyebrow { margin-bottom: 4px; }
