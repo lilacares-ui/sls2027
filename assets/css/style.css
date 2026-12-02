@@ -712,7 +712,13 @@ section[id] { scroll-margin-top: 80px; }
 .tier-gold { --card-w: 1040px; --logo-h: 180px; }
 .tier-silver { --card-w: 880px; --logo-h: 140px; }
 .tier-bronze { --card-w: 380px; --logo-h: 110px; }
-.tier-blue { --card-w: 250px; --logo-h: 76px; }
+.tier-blue { --card-w: 205px; --logo-h: 76px; }
+/* Blue tier wraps as centered rows, so a short last row never hangs to the left */
+.tier-blue .sponsor-grid-logos { display: flex; flex-wrap: wrap; justify-content: center; }
+.tier-blue .sponsor-card { width: var(--card-w); }
+.tier-blue .sponsor-grid .sponsor-card .sponsor-logo { padding: 30px 12px; }
+.sponsor-logo.sponsor-logo-named { gap: 10px; }
+.sponsor-logo.sponsor-logo-named img { max-height: 58px; }
 .tier-label {
   margin: 0 0 26px;
   text-align: center;
