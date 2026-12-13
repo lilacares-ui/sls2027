@@ -874,6 +874,19 @@ section[id] { scroll-margin-top: 80px; }
 }
 .map-frame iframe { width: 100%; height: 280px; border: 0; display: block; }
 
+/* Contact page: registration embed and student sign-up card */
+.card.register-card { max-width: 960px; margin: 0 auto 28px; padding: 32px 36px; }
+.card.register-card:last-child { margin-bottom: 0; }
+.card.register-card h3 { margin: 0 0 8px; }
+.card.register-card p:not(.eyebrow) { margin: 0 0 18px; font-size: 1rem; }
+.register-frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); }
+.register-frame iframe { width: 100%; height: 900px; border: 0; display: block; }
+.card.register-card p.register-fallback { margin: 14px 0 0; font-size: 0.9rem; }
+@media (max-width: 640px) {
+  .card.register-card { padding: 24px 18px; }
+  .register-frame iframe { height: 1000px; }
+}
+
 /* utility */
 .mt-0 { margin-top: 0; }
 .center { text-align: center; }
