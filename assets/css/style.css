@@ -453,7 +453,7 @@ p { margin: 0 0 1em; color: #33404d; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--blue-dark); color: rgba(255,255,255,0.78); }
-.footer-top { position: relative; padding: 60px 0 30px; }
+.footer-top { position: relative; padding: 60px 24px 30px; }
 .footer-campanile {
   position: absolute;
   bottom: 0;
@@ -476,13 +476,14 @@ p { margin: 0 0 1em; color: #33404d; }
 .footer-grid a:hover { color: var(--coral); }
 .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 @media (max-width: 520px) { .footer-links { align-items: center; } }
-.footer-brand { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.footer-brand { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.footer-brand b { flex-basis: 100%; }
 @media (max-width: 520px) { .footer-brand { justify-content: center; } }
 .footer-brand img { height: 32px; width: auto; }
 .footer-brand b { color: var(--white); font-weight: 600; }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,0.12);
-  padding: 20px 0;
+  padding: 20px 24px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -712,11 +713,13 @@ section[id] { scroll-margin-top: 80px; }
 .sponsor-tier + .sponsor-tier { margin-top: 72px; }
 .tier-gold { --card-w: 1040px; --logo-h: 180px; }
 .tier-silver { --card-w: 880px; --logo-h: 140px; }
-.tier-bronze { --card-w: 380px; --logo-h: 110px; }
+.tier-bronze { --card-w: 340px; --logo-h: 110px; }
 .tier-blue { --card-w: 205px; --logo-h: 76px; }
-/* Blue tier wraps as centered rows, so a short last row never hangs to the left */
+/* Bronze and Blue wrap as centered rows, so a short last row never hangs to the left */
+.tier-bronze .sponsor-grid-logos,
 .tier-blue .sponsor-grid-logos { display: flex; flex-wrap: wrap; justify-content: center; }
-.tier-blue .sponsor-card { width: var(--card-w); }
+.tier-bronze .sponsor-card,
+.tier-blue .sponsor-card { width: var(--card-w); max-width: 100%; }
 .tier-blue .sponsor-grid .sponsor-card .sponsor-logo { padding: 30px 12px; }
 .sponsor-logo.sponsor-logo-named { gap: 10px; }
 .sponsor-logo.sponsor-logo-named img { max-height: 58px; }
@@ -883,6 +886,20 @@ section[id] { scroll-margin-top: 80px; }
 .register-frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); }
 .register-frame iframe { width: 100%; height: 900px; border: 0; display: block; }
 .card.register-card p.register-fallback { margin: 14px 0 0; font-size: 0.9rem; }
+.card.register-card[hidden] { display: none; }
+.card.register-card:hover { transform: none; }
+.register-card p a { overflow-wrap: anywhere; }
+.card.register-quiz { display: block; min-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.card.register-card p.quiz-question { margin: 0 0 18px; text-align: center; font-size: 1.3rem; font-weight: 600; color: var(--blue); }
+.quiz-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.quiz-option { display: flex; align-items: flex-start; gap: 10px; padding: 16px; border: 2px solid var(--line); border-radius: 10px; background: var(--white); cursor: pointer; }
+.quiz-option:hover { border-color: var(--coral); }
+.quiz-option:has(input:checked) { border-color: var(--coral); background: rgba(255,111,97,0.12); }
+.quiz-option input { flex-shrink: 0; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--coral-dark); cursor: pointer; }
+.quiz-option b { display: block; line-height: 1.3; color: var(--blue); }
+.quiz-option small { display: block; margin-top: 4px; font-size: 0.82rem; line-height: 1.4; color: #33404d; }
+@media (max-width: 760px) { .quiz-options { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
   .card.register-card { padding: 24px 18px; }
   .register-frame iframe { height: 1000px; }
@@ -963,3 +980,21 @@ section[id] { scroll-margin-top: 80px; }
   .toast-call-lead { font-size: 0.78rem; }
   .toast-call-number { font-size: 0.85rem; }
 }
+
+/* Home page mission: terms that open a small pop-up with a link */
+#about p { position: relative; }
+.term-btn { padding: 0; border: none; background: none; font: inherit; color: var(--blue); font-weight: 600; text-align: inherit; text-decoration: underline; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; }
+.term-btn:hover { color: var(--coral-dark); }
+/* No top set, so the card sits just under the line holding the term */
+.term-card { display: none; position: absolute; left: 0; z-index: 20; width: min(320px, 100%); padding: 14px 16px; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--coral); border-radius: 10px; box-shadow: 0 14px 34px rgba(0,20,40,0.18); font-size: 0.88rem; line-height: 1.5; color: #33404d; }
+.term-pop:hover .term-card, .term-pop:focus-within .term-card, .term-pop.open .term-card { display: block; }
+.term-pop.closed .term-card { display: none; }
+.term-card b { display: block; margin-bottom: 4px; font-size: 1rem; color: var(--blue); }
+.term-card span { display: block; margin-bottom: 8px; }
+.term-card a { font-weight: 600; color: var(--blue); text-decoration: underline; text-decoration-color: var(--coral); text-underline-offset: 3px; }
+.term-card-logo { display: block; width: 130px; height: auto; margin-bottom: 10px; }
+
+/* ITE badge beside the Transpo logo. The image shares Transpo's rim and canvas height;
+   the negative margins cancel the flex gap and the transparent space between the two. */
+.brand .ite-badge { height: 21px; width: auto; flex-shrink: 0; margin-left: -14.5px; }
+.footer-brand .ite-badge { margin-left: -22px; }

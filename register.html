@@ -7,14 +7,14 @@
 <meta name="description" content="Register for the ITE Western District Student Leadership Summit at UC Berkeley, February 5-7, 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=31">
+<link rel="stylesheet" href="assets/css/style.css?v=39">
 </head>
 <body>
 
 <header class="site-header">
   <div class="nav-bar">
     <a class="brand" href="index.html">
-      <img class="brand-mark" src="assets/img/transpo-logo.png" alt="Transpo">
+      <img class="brand-mark" src="assets/img/transpo-logo.png" alt="Transpo"><img class="ite-badge" src="assets/img/ite-badge.png" alt="ITE">
       <span class="brand-text"><b>ITE Western District</b><span>Student Leadership Summit, 2027</span></span>
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
@@ -24,7 +24,6 @@
       <a href="students.html">Students</a>
       <a href="site-visits.html">Site Visits</a>
       <a href="sponsors.html">Sponsors</a>
-      <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a href="sponsor.html" class="nav-cta">Sponsor</a>
     </nav>
@@ -36,26 +35,54 @@
   <div class="wrap">
     <p class="eyebrow">Registration</p>
     <h1>Register for the Summit</h1>
-    <p>Professionals can register below. Registering as a student? <a href="#student-registration" class="text-link" style="color:inherit">See how to sign up.</a></p>
+    <p>Tell us how you&rsquo;re registering and we&rsquo;ll point you to the right place.</p>
   </div>
 </section>
 <div class="dash-divider"></div>
 
 <section class="section section-alt blueprint-light" id="register">
   <div class="wrap">
-    <div class="card register-card">
-      <p class="eyebrow">Professional Registration</p>
+    <fieldset class="card register-card register-quiz">
+      <legend class="sr-only">How are you registering?</legend>
+      <p class="quiz-question" aria-hidden="true">How are you registering?</p>
+      <div class="quiz-options">
+        <label class="quiz-option">
+          <input type="radio" name="attendee" value="individual">
+          <span><b>Individual</b><small>Professional or non-student</small></span>
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="attendee" value="student">
+          <span><b>Student</b><small>Sign up through your ITE Chapter</small></span>
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="attendee" value="sponsor">
+          <span><b>Professional with Sponsorship</b><small>Your organization is sponsoring</small></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Each panel matches a quiz option. main.js shows only the chosen one; without JavaScript all three show. -->
+    <div class="card register-card register-panel" id="individual-registration" data-attendee="individual">
+      <p class="eyebrow">Professional &amp; Non-Student Registration</p>
       <div class="register-frame">
-        <iframe title="SLS 2027 professional registration" src="https://ticketstripe.com/sls2027" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <iframe title="SLS 2027 professional registration" data-src="https://ticketstripe.com/sls2027" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
       <p class="register-fallback">Registration not loading? <a href="https://ticketstripe.com/sls2027" class="text-link" target="_blank" rel="noopener">Open it in a new tab.</a></p>
     </div>
 
-    <div class="card register-card" id="student-registration">
+    <div class="card register-card register-panel" id="student-registration" data-attendee="student">
       <p class="eyebrow">Student Registration</p>
       <h3>Registering as a student?</h3>
-      <p>Contact your school&rsquo;s ITE Chapter, or reach out to us directly and we&rsquo;ll point you in the right direction.</p>
-      <a href="mailto:sls2027@transpo.berkeley.edu?subject=SLS%202027%20Student%20Registration" class="btn btn-coral">Email sls2027@transpo.berkeley.edu</a>
+      <p>Contact your school&rsquo;s ITE Chapter, or reach out to us at <a href="mailto:sls2027@transpo.berkeley.edu" class="text-link">sls2027@transpo.berkeley.edu</a> and we&rsquo;ll point you in the right direction.</p>
+      <a href="mailto:sls2027@transpo.berkeley.edu?subject=SLS%202027%20Student%20Registration" class="btn btn-coral">Email Us</a>
+    </div>
+
+    <div class="card register-card register-panel" id="sponsor-registration" data-attendee="sponsor">
+      <p class="eyebrow">Sponsor Registration</p>
+      <h3>Your ticket comes with your sponsorship</h3>
+      <p>You will receive your complimentary ticket with your sponsorship confirmation. If you don&rsquo;t believe you&rsquo;ve received it, please email us at <a href="mailto:sls2027@transpo.berkeley.edu" class="text-link">sls2027@transpo.berkeley.edu</a>.</p>
+      <a href="mailto:sls2027@transpo.berkeley.edu?subject=SLS%202027%20Sponsor%20Ticket" class="btn btn-coral">Email Us</a>
+      <p class="register-fallback">Not a sponsor yet? <a href="sponsor.html" class="text-link">See sponsor benefits.</a></p>
     </div>
   </div>
 </section>
@@ -66,7 +93,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          <img src="assets/img/transpo-logo.png" alt="Transpo">
+          <img src="assets/img/transpo-logo.png" alt="Transpo"><img class="ite-badge" src="assets/img/ite-badge.png" alt="ITE">
           <b>ITE Western District<br>Student Leadership Summit</b>
         </div>
         <p>Hosted at UC Berkeley, February 5-7, 2027. A student-led summit of the ITE Western District.</p>
@@ -76,7 +103,6 @@
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="register.html">Register</a></li>
-          <li><a href="about.html">About</a></li>
           <li><a href="students.html">Students</a></li>
           <li><a href="site-visits.html">Site Visits</a></li>
           <li><a href="sponsors.html">Sponsors</a></li>
@@ -99,6 +125,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=31"></script>
+<script src="assets/js/main.js?v=39"></script>
 </body>
 </html>

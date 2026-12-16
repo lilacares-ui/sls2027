@@ -199,6 +199,71 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Pop-ups on linked terms. Hover and keyboard focus open them through CSS; a
+  // click or tap pins one open, and Escape or clicking elsewhere closes it.
+  const terms = [...document.querySelectorAll('.term-pop')];
+  if (terms.length) {
+    const setOpen = (term, open) => {
+      term.classList.toggle('open', open);
+      term.querySelector('.term-btn').setAttribute('aria-expanded', String(open));
+    };
+    terms.forEach((term) => {
+      term.querySelector('.term-btn').addEventListener('click', () => {
+        const open = !term.classList.contains('open');
+        term.classList.toggle('closed', !open);
+        setOpen(term, open);
+      });
+      const reset = () => term.classList.remove('closed');
+      term.addEventListener('mouseleave', reset);
+      term.addEventListener('focusout', reset);
+    });
+    document.addEventListener('click', (e) => {
+      terms.forEach((term) => { if (!term.contains(e.target)) setOpen(term, false); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      terms.forEach((term) => { setOpen(term, false); term.classList.add('closed'); });
+    });
+  }
+
+  // Register page quiz: show only the panel for the chosen attendee type. The
+  // ticketstripe embed loads only once "Individual" is picked. Links such as
+  // register.html#student-registration open with that choice already made.
+  const quiz = document.querySelector('.register-quiz');
+  if (quiz) {
+    const radios = [...quiz.querySelectorAll('input[name="attendee"]')];
+    const panels = [...document.querySelectorAll('.register-panel')];
+
+    function showPanel(type) {
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.attendee !== type;
+        const frame = panel.querySelector('iframe[data-src]');
+        if (frame && !panel.hidden && !frame.src) frame.src = frame.dataset.src;
+      });
+    }
+
+    function chooseFromHash() {
+      const panel = panels.find((p) => '#' + p.id === location.hash);
+      if (!panel) return false;
+      radios.forEach((r) => { r.checked = r.value === panel.dataset.attendee; });
+      showPanel(panel.dataset.attendee);
+      return true;
+    }
+
+    radios.forEach((radio) => radio.addEventListener('change', () => {
+      showPanel(radio.value);
+      const panel = panels.find((p) => p.dataset.attendee === radio.value);
+      history.replaceState(null, '', '#' + panel.id);
+    }));
+    window.addEventListener('hashchange', chooseFromHash);
+
+    if (!chooseFromHash()) {
+      // The browser may restore a checked option when navigating back.
+      const checked = radios.find((r) => r.checked);
+      showPanel(checked ? checked.value : null);
+    }
+  }
+
   // Google Apps Script Web App URL for the mailing-list Google Sheet.
   // See assets/js/mailing-list-setup.md for how to create and deploy it.
   const MAILING_LIST_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxkYvYLU9NqwBN6sA_FKkhqUdVd8tP-xmrLBG7lMojzzpeEeIDvOfl7mEdrPZhUuV4BEA/exec';

@@ -7,14 +7,14 @@
 <meta name="description" content="ITE Western District Student Leadership Summit, February 5-7, 2027, UC Berkeley. A gathering of student transportation leaders and professionals.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=31">
+<link rel="stylesheet" href="assets/css/style.css?v=39">
 </head>
 <body>
 
 <header class="site-header">
   <div class="nav-bar">
     <a class="brand" href="index.html">
-      <img class="brand-mark" src="assets/img/transpo-logo.png" alt="Transpo">
+      <img class="brand-mark" src="assets/img/transpo-logo.png" alt="Transpo"><img class="ite-badge" src="assets/img/ite-badge.png" alt="ITE">
       <span class="brand-text"><b>ITE Western District</b><span>Student Leadership Summit, 2027</span></span>
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
@@ -24,7 +24,6 @@
       <a href="students.html">Students</a>
       <a href="site-visits.html">Site Visits</a>
       <a href="sponsors.html">Sponsors</a>
-      <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a href="sponsor.html" class="nav-cta">Sponsor</a>
     </nav>
@@ -64,7 +63,7 @@
         <div><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> Students &amp; Professionals</div>
       </div>
       <div class="hero-actions">
-        <a href="about.html" class="btn btn-outline">Learn More</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
         <a href="sponsor.html" class="btn btn-coral">Support the Summit</a>
       </div>
     </div>
@@ -133,56 +132,48 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="about">
   <div class="wrap">
-    <div class="section-head center">
-      <p class="eyebrow center" style="justify-content:center">Why This Summit</p>
-      <h2>Where Future Transportation Leaders Converge</h2>
-      <p class="lede" style="margin:0 auto">Three days at UC Berkeley, including a full day of technical workshops and presentations, site visits, and leadership training designed by students, for students.</p>
-    </div>
-    <div class="grid-4">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 40 40" style="fill:none;stroke:var(--coral);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">
-          <rect x="5" y="6" width="30" height="20" rx="2.5"></rect>
-          <path d="M20 26v5"></path>
-          <path d="M13 34l7-3 7 3"></path>
-          <circle cx="14" cy="16" r="4"></circle>
-          <path d="M22 13h8"></path>
-          <path d="M22 18h8"></path>
-        </svg></div>
-        <h3>Workshops &amp; Presentations</h3>
-        <p>A full day of hands-on technical sessions and presentations covering public transit planning, complete streets design, traffic operations, data science, emergency evacuation, airports, and more.</p>
+    <div class="about-block">
+      <div>
+        <p class="eyebrow">Our Mission</p>
+        <h2>Connecting Every Mode, and Every Future Engineer</h2>
+        <p>The <span class="term-pop"><button type="button" class="term-btn" aria-expanded="false" aria-controls="pop-wd">Institute of Transportation Engineers (ITE) Western District</button><span class="term-card" id="pop-wd"><img class="term-card-logo" src="assets/img/sponsors/ite-western-district-logo.png" alt="ITE logo"><b>Western District Board</b><span>Program oversight, chapter outreach, and district-wide communications.</span><a href="https://westernite.org/" target="_blank" rel="noopener">Visit westernite.org &#8599;</a></span></span> spans seven western states — including California, Oregon, Washington, and Hawaii — and dozens of student chapters. Each year, the Summit brings that community together, alongside the transportation professionals who support them, to trade ideas across transit, active transportation, freight, traffic operations, and all things transportation.</p>
+        <p>Established in 2008, <span class="term-pop"><button type="button" class="term-btn" aria-expanded="false" aria-controls="pop-transpo">Cal Transpo</button><span class="term-card" id="pop-transpo"><b>Host Committee</b><span>UC Berkeley ITE Student Chapter: venue, logistics, and campus coordination.</span><a href="https://transpo.berkeley.edu" target="_blank" rel="noopener">Visit transpo.berkeley.edu &#8599;</a></span></span> is a student-run organization at UC Berkeley dedicated to building professional and technical skills for students interested in transportation. As an ITE student chapter, AREMA student chapter, and ASCE competition team, we provide our 70+ members various opportunities across the many sectors of the transportation industry. We are excited to host SLS in 2027 at the UC Berkeley campus!</p>
+        <p>Our central goal for the 2027 Summit is to empower students to better understand the transportation industry and build a network of professionals and peers, while also highlighting unique transportation systems around the Bay Area.</p>
       </div>
       <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
-        <h3>Industry Connections</h3>
-        <p>Meet practicing engineers and leaders from Caltrans, BART, MTC, and Western District firms.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 40 40" style="fill:none;stroke:var(--coral);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">
-          <path d="M20 5c-5 0-9 3.9-9 8.8 0 6.4 9 15.2 9 15.2s9-8.8 9-15.2C29 8.9 25 5 20 5z"></path>
-          <circle cx="20" cy="13.5" r="3.2"></circle>
-          <path d="M8 33h24"></path>
-        </svg></div>
-        <h3>Bay Area Site Visits</h3>
-        <p>Tour transit, freight, and active-transportation infrastructure both in operation and construction phases across the Bay.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 40 40" style="fill:none;stroke:var(--coral);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">
-          <path d="M7 33h10v-7H7z"></path>
-          <path d="M17 26h10v-7H17z"></path>
-          <path d="M27 19h6"></path>
-          <path d="M31 16v-9l7 3-7 3"></path>
-          <circle cx="22" cy="12" r="3"></circle>
-        </svg></div>
-        <h3>Leadership Development</h3>
-        <p>Build the skills to lead your ITE community and step confidently into the transportation profession.</p>
+        <p class="eyebrow">At a Glance</p>
+        <ul class="value-list">
+          <li><div class="icon"><svg viewBox="0 0 24 24"><path d="M7 2v2H5c-1.1 0-2 .9-2 2v13c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-2V2h-2v2H9V2H7zm-2 8h14v9H5v-9z"/></svg></div><div><h4>February 5-7, 2027</h4><p><a href="register.html" class="text-link">Registration is open. Sign up here.</a></p></div></li>
+          <li><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C7 2 3 6 3 11c0 5.2 7.1 10.4 8.4 11.3.4.3.9.3 1.2 0C13.9 21.4 21 16.2 21 11c0-5-4-9-9-9z"/></svg></div><div><h4>Pauley Ballroom</h4><p>2495 Bancroft Way, Berkeley, CA 94720.</p></div></li>
+          <li><div class="icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div><div><h4>Western District Student Chapters, Plus Professionals</h4><p>Undergraduate and graduate student members, and transportation professionals, are all welcome.</p></div></li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="keynote" style="padding-top:0">
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="pic-gallery" style="max-width:860px;margin:0 auto">
+      <button type="button" class="pic-arrow pic-arrow-left" aria-label="Previous photo">&#8249;</button>
+      <div class="pic-scroller">
+        <div class="pic-track">
+          <img src="assets/img/pics_09.07.2026/web/IMG_1409.jpg" alt="Summit attendees at a past conference session">
+          <img src="assets/img/pics_09.07.2026/web/IMG_2115.jpg" alt="Students on a Bay Area site visit tour">
+          <img src="assets/img/pics_09.07.2026/web/IMG_5403.jpg" alt="Students at a past Summit">
+          <img src="assets/img/pics_09.07.2026/web/IMG_8955.jpg" alt="Students at a past Summit">
+          <img src="assets/img/pics_09.07.2026/web/PXL_20250915_185519602.jpg" alt="Students at a past Summit event">
+          <img src="assets/img/pics_09.07.2026/web/PXL_20260410_213614596.jpg" alt="Students at a past Summit event">
+        </div>
+      </div>
+      <button type="button" class="pic-arrow pic-arrow-right" aria-label="Next photo">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt blueprint-light" id="keynote">
   <div class="wrap">
     <article class="card keynote-card">
       <div class="keynote-side">
@@ -205,38 +196,7 @@
   </div>
 </section>
 
-<div class="dash-divider"></div>
-
-<section class="section section-alt blueprint-light">
-  <div class="wrap">
-    <div class="section-head center">
-      <p class="eyebrow center" style="justify-content:center">The Route</p>
-      <h2>Your Journey Through the Summit</h2>
-    </div>
-    <div class="route-loading" aria-hidden="true">
-      <svg viewBox="0 0 160 100">
-        <g class="smoke">
-          <rect class="puff puff-1" x="69" y="20" width="10" height="14" rx="5"/>
-          <rect class="puff puff-2" x="69" y="20" width="10" height="14" rx="5"/>
-          <rect class="puff puff-3" x="69" y="20" width="10" height="14" rx="5"/>
-        </g>
-        <rect x="72" y="34" width="5" height="10" rx="1.5" style="fill:var(--coral)"/>
-        <g style="fill:var(--coral)">
-          <rect x="15" y="42" width="65" height="34" rx="4"/>
-          <path d="M80 76V50c0-3 2-5 5-5h15l14 14v17H80z"/>
-          <circle cx="38" cy="80" r="9" style="fill:var(--blue-dark)"/>
-          <circle cx="104" cy="80" r="9" style="fill:var(--blue-dark)"/>
-        </g>
-        <rect x="92" y="52" width="16" height="13" rx="2" style="fill:var(--blue)"/>
-        <circle cx="38" cy="80" r="3.5" style="fill:var(--fog)"/>
-        <circle cx="104" cy="80" r="3.5" style="fill:var(--fog)"/>
-      </svg>
-    </div>
-    <p class="loading-note">This page is loading. Itinerary is to come!</p>
-  </div>
-</section>
-
-<section class="section" id="program" style="padding-bottom:0">
+<section class="section" id="program">
   <div class="wrap">
     <div class="section-head center">
       <p class="eyebrow center" style="justify-content:center">Rough Conference Program</p>
@@ -318,51 +278,6 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="card" style="max-width:640px;margin:0 auto">
-      <p class="eyebrow">Who Should Attend</p>
-      <ul class="value-list">
-        <li><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 8 1.3 8 4v2H4v-2c0-2.7 5.3-4 8-4zm0-2a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg></div><div><h4>Western District Student Chapters</h4><p>Undergraduate and graduate ITE student chapter members from across the Western District.</p></div></li>
-        <li><div class="icon"><svg viewBox="0 0 220 380" style="fill:var(--coral)">
-          <polygon points="14,28 90,34 74,94"/>
-          <polygon points="206,28 130,34 146,94"/>
-          <polygon points="86,34 134,34 127,88 93,88"/>
-          <polygon points="94,98 126,98 152,300 110,370 68,300"/>
-        </svg></div><div><h4>Transportation Professionals</h4><p>Practicing engineers, planners, and transportation staff in the discipline.</p></div></li>
-        <li><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C7 2 3 6 3 11c0 5.2 7.1 10.4 8.4 11.3.4.3.9.3 1.2 0C13.9 21.4 21 16.2 21 11c0-5-4-9-9-9zm0 12.5A3.5 3.5 0 1 1 12 7.5a3.5 3.5 0 0 1 0 7z"/></svg></div><div><h4>Any Student Curious About Transportation</h4><p>No prior summit experience needed, just curiosity about how people and goods move. Please contact your local student chapter to get involved.</p></div></li>
-      </ul>
-    </div>
-
-    <div class="about-block" style="margin-top:56px">
-      <div class="card">
-        <p class="eyebrow">Conference Program</p>
-        <ul class="value-list">
-          <li><div><h4>Career Fair</h4><p>With 300+ students interested in transportation and professionals representing their companies and agencies.</p></div></li>
-          <li><div><h4>Technical Presentations &amp; Workshops</h4><p>On a wide range of topics: public transit planning, complete streets design, traffic operations, data science, emergency evacuation, airports, and more.</p></div></li>
-          <li><div><h4>Site Visits</h4><p>To transportation facilities and projects around the Bay Area.</p></div></li>
-          <li><div><h4>Networking &amp; Social Events</h4><p>Including interview/resume workshops, roundtable discussions, and ITE Traffic Bowl.</p></div></li>
-          <li><div><h4>Banquet Gala</h4><p>With keynote speaker <a href="#keynote" class="text-link">Carl Guardino</a>.</p></div></li>
-        </ul>
-      </div>
-      <div class="pic-gallery">
-        <button type="button" class="pic-arrow pic-arrow-left" aria-label="Previous photo">&#8249;</button>
-        <div class="pic-scroller">
-          <div class="pic-track">
-            <img src="assets/img/pics_09.07.2026/web/IMG_1409.jpg" alt="Summit attendees at a past conference session">
-            <img src="assets/img/pics_09.07.2026/web/IMG_2115.jpg" alt="Students on a Bay Area site visit tour">
-            <img src="assets/img/pics_09.07.2026/web/IMG_5403.jpg" alt="Students at a past Summit">
-            <img src="assets/img/pics_09.07.2026/web/IMG_8955.jpg" alt="Students at a past Summit">
-            <img src="assets/img/pics_09.07.2026/web/PXL_20250915_185519602.jpg" alt="Students at a past Summit event">
-            <img src="assets/img/pics_09.07.2026/web/PXL_20260410_213614596.jpg" alt="Students at a past Summit event">
-          </div>
-        </div>
-        <button type="button" class="pic-arrow pic-arrow-right" aria-label="Next photo">&#8250;</button>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section section-alt">
   <div class="wrap">
     <div class="cta-banner">
@@ -380,7 +295,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          <img src="assets/img/transpo-logo.png" alt="Transpo">
+          <img src="assets/img/transpo-logo.png" alt="Transpo"><img class="ite-badge" src="assets/img/ite-badge.png" alt="ITE">
           <b>ITE Western District<br>Student Leadership Summit</b>
         </div>
         <p>Hosted at UC Berkeley, February 5-7, 2027. A student-led summit of the ITE Western District.</p>
@@ -390,7 +305,6 @@
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="register.html">Register</a></li>
-          <li><a href="about.html">About</a></li>
           <li><a href="students.html">Students</a></li>
           <li><a href="site-visits.html">Site Visits</a></li>
           <li><a href="sponsors.html">Sponsors</a></li>
@@ -414,6 +328,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=31"></script>
+<script src="assets/js/main.js?v=39"></script>
 </body>
 </html>
