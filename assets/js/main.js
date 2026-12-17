@@ -297,3 +297,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Sticky sponsor card: if it is taller than the screen, let its bottom come into view before it sticks
+(function () {
+  var card = document.querySelector('.sponsor-follow');
+  if (!card) return;
+  function place() {
+    card.style.top = Math.min(88, window.innerHeight - card.offsetHeight - 16) + 'px';
+  }
+  window.addEventListener('resize', place);
+  window.addEventListener('load', place);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(card);
+  place();
+})();

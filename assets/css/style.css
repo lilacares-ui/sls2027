@@ -995,3 +995,26 @@ section[id] { scroll-margin-top: 80px; }
    the negative margins cancel the flex gap and the transparent space between the two. */
 .brand .ite-badge { height: 21px; width: auto; flex-shrink: 0; margin-left: -14.5px; }
 .footer-brand .ite-badge { margin-left: -22px; }
+
+/* Silver sponsors sit side by side wherever the screen is wide enough for two readable columns */
+.tier-silver .sponsor-grid { --card-w: 1112px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.tier-silver .sponsor-logo { height: 190px; }
+@media (max-width: 1000px) {
+  .sponsor-page .tier-silver .sponsor-body { padding: 20px 20px 22px; }
+  .sponsor-page .tier-silver .sponsor-media { padding: 0 20px 22px; }
+}
+@media (max-width: 640px) {
+  .tier-silver .sponsor-grid { grid-template-columns: minmax(0, 1fr); }
+  .tier-silver .sponsor-logo { height: auto; }
+}
+
+/* Sponsor logos are buttons that open the sponsor's site */
+a.sponsor-logo { position: relative; transition: background 0.15s ease; }
+a.sponsor-logo:hover { background: var(--white); }
+a.sponsor-logo.sponsor-logo-dark:hover { background: var(--blue); }
+a.sponsor-logo:focus-visible { outline: 3px solid var(--coral); outline-offset: -3px; }
+.sponsor-grid-logos .sponsor-card { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.sponsor-grid-logos .sponsor-card:has(a:hover) { transform: translateY(-4px); border-color: var(--coral); box-shadow: 0 16px 34px rgba(0,20,40,0.14); }
+
+/* The shorter Silver card follows the reader down beside the longer one (main.js adjusts top on short screens) */
+@media (min-width: 641px) { .sponsor-follow { position: sticky; top: 88px; } }
