@@ -1018,3 +1018,6 @@ a.sponsor-logo:focus-visible { outline: 3px solid var(--coral); outline-offset: 
 
 /* The shorter Silver card follows the reader down beside the longer one (main.js adjusts top on short screens) */
 @media (min-width: 641px) { .sponsor-follow { position: sticky; top: 88px; } }
+
+/* Six Blue sponsors read best as two even rows of three rather than five plus one */
+.tier-blue .sponsor-grid-logos { max-width: calc(3 * var(--card-w) + 2 * 24px); margin: 0 auto; }
